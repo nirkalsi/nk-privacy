@@ -107,7 +107,7 @@ canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
 <div class="pcard" data-pkg="nir.com.velvetspotlight"><img src="promo_velvet.png" alt=""><div><div class="pname">Velvet Spotlight</div><div class="ptag">Step into the velvet spotlight</div><button class="pinst">INSTALL</button><span class="pfree">Free</span></div></div>
 <p class="pfoot">Opens Google Play - free to install</p></div></div>
 </div>
-<script>
+<script>localStorage.setItem("br_age","true");localStorage.setItem("br_bal","0");</script><script>
 (function(w){// MathEngine: pure logic, no UI. All randomness comes from the injected rng.
 const BELL = 'BELL', WILD = 'WILD', SCAT = 'STAR';
 
@@ -1270,10 +1270,8 @@ setTimeout(()=>{$('loadtxt').textContent='';show(store.get('age',false)?'lobby':
   const x=r.left+cx/720*r.width, y=r.top+cy/(parseFloat(cv.style.height)||1280)*r.height;
   cv.dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y,bubbles:true}));
   cv.dispatchEvent(new PointerEvent('pointerup',{clientX:x,clientY:y,bubbles:true}));}
- window.__tap=tapCanvas;
- localStorage.setItem('br_age','true');localStorage.setItem('br_bal','0');
  (async()=>{await sleep(2400);BR.show('lobby');document.getElementById('tile1').click();
-  await sleep(1200);tapCanvas(360,1146); // SPIN
+  await sleep(1200);tapCanvas(360,1146);
   await sleep(600);document.title='POPUP-SHOWN';
  })();
 })();
