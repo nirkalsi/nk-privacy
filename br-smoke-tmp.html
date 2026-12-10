@@ -107,7 +107,7 @@ canvas{position:absolute;left:0;top:0;width:720px;height:1280px}
 <div class="pcard" data-pkg="nir.com.velvetspotlight"><img src="promo_velvet.png" alt=""><div><div class="pname">Velvet Spotlight</div><div class="ptag">Step into the velvet spotlight</div><button class="pinst">INSTALL</button><span class="pfree">Free</span></div></div>
 <p class="pfoot">Opens Google Play - free to install</p></div></div>
 </div>
-<script>localStorage.setItem("br_age","true");localStorage.setItem("br_bal","0");</script><script>
+<script>localStorage.setItem("br_age","true");localStorage.setItem("br_bal","0");localStorage.setItem("br_taught","true");</script><script>
 (function(w){// MathEngine: pure logic, no UI. All randomness comes from the injected rng.
 const BELL = 'BELL', WILD = 'WILD', SCAT = 'STAR';
 
@@ -1151,7 +1151,7 @@ function maybeAskReview(res){
  setTimeout(()=>{try{window.AndroidAds&&AndroidAds.requestReview&&AndroidAds.requestReview();}catch(e){}},1600);
 }
 async function runSpin(){
- if(busy)return;{const sc=store.get('spins',0)+1;store.set('spins',sc);if(sc>=3&&!store.get('taught',false)&&!store.get('autoUsed',false)){store.set('taught',true);teachPop=true;}}const bet=BETS[betIdx];if(balance<bet){outOfCredit=true;sfx.click();return;}
+ if(busy)return;{const sc=store.get('spins',0)+1;store.set('spins',sc);if(sc>=3&&!store.get('taught',false)&&!store.get('autoUsed',false)&&balance>=BETS[betIdx]){store.set('taught',true);teachPop=true;}}const bet=BETS[betIdx];if(balance<bet){outOfCredit=true;sfx.click();return;}
  busy=true;A()&&A().resume&&A().resume();balance-=bet;store.set('bal',balance);win=0;dispWin=0;winLabel='WIN';cellState={};winFx=null;
  const out=ME.playSpin(P,ME.rng,{trace:true,keepGrids:true});baseGrid=out.baseGrid;
  const bells=out.baseGrid.flat().filter(s=>s==='BELL').length;
