@@ -1208,7 +1208,7 @@ async function runFeature(out,bet,baseWin){
  featureOn=false;cellState={};winLabel='WIN';win=fin;dispWin=fin;
 }
 // ---------- input ----------
-function pt(e){const b=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return [(t.clientX-b.left)*720/b.width,(t.clientY-b.top)*cv.height/b.height-DY];}
+function pt(e){const b=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return [(t.clientX-b.left)*720/b.width,(t.clientY-b.top)*1280/b.height-DY];}
 cv.addEventListener('pointerdown',e=>{const [x,y]=pt(e);if(teachPop){teachPop=false;sfx.click();return;}if(x>140&&x<580&&y>1078&&y<1214)press.spin=now();else if(x>24&&x<336&&y>882&&y<938)press.ad=now();if(offerStep>0){const cl=Math.hypot(x-640,y-260)<45||(y>1000&&y<1020+10&&Math.abs(x-360)<120);if(cl){offerStep=offerStep===1?2:0;sfx.click();return;}
   if(offerStep===1&&x>130&&x<590&&y>880&&y<966){offerStep=0;confirmPack=STARTER;sfx.click();return;}
   if(offerStep===2&&x>110&&x<610&&y>890&&y<976){offerStep=0;adReadyAt=0;openAd();return;}return;}
